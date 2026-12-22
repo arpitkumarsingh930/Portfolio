@@ -1,18 +1,17 @@
 import { useState, type FormEvent } from 'react';
+import emailjs from '@emailjs/browser';
 import { Loader2, Send, CheckCircle2, AlertCircle } from 'lucide-react';
 
 type Status = 'idle' | 'sending' | 'success' | 'error';
 
 /**
- * EmailJS setup:
- * 1. Create a free account at https://www.emailjs.com
- * 2. Add an Email Service and a Template
- * 3. Replace the three constants below with your own IDs
- * 4. npm install @emailjs/browser
+ * EmailJS IDs. These are public by design (they ship in the browser bundle).
+ * Can be overridden with VITE_EMAILJS_* env vars (see .env.example).
+ * The template should use: {{from_name}}, {{from_email}}, {{reply_to}}, {{message}}.
  */
-const EMAILJS_SERVICE_ID = 'service_1s453ob';
-const EMAILJS_TEMPLATE_ID = 'template_eafayih';
-const EMAILJS_PUBLIC_KEY = 'nEhK9DZwqWBCz0XUF';
+const EMAILJS_SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID || 'service_1s453ob';
+const EMAILJS_TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID || 'template_eafayih';
+const EMAILJS_PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY || 'nEhK9DZwqWBCz0XUF';
 
 export function ContactForm() {
   const [status, setStatus] = useState<Status>('idle');
@@ -27,23 +26,17 @@ export function ContactForm() {
     setStatus('sending');
 
     try {
-      const isConfigured =
-        EMAILJS_SERVICE_ID !== 'service_1s453ob' &&
-        EMAILJS_TEMPLATE_ID !== 'template_eafayih' &&
-        EMAILJS_PUBLIC_KEY !== 'nEhK9DZwqWBCz0XUF';
-
-      if (!isConfigured) {
-        // eslint-disable-next-line no-console
-        console.warn('EmailJS is not configured yet. Add your Service, Template, and Public keys in ContactForm.tsx.');
-        await new Promise((resolve) => setTimeout(resolve, 900));
-        setStatus('success');
-        setFormData({ name: '', email: '', message: '' });
-        return;
-      }
-
-      const subject = encodeURIComponent(`Portfolio contact from ${formData.name}`);
-      const body = encodeURIComponent(`Name: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`);
-      window.location.href = `mailto:?subject=${subject}&body=${body}`;
+      await emailjs.send(
+        EMAILJS_SERVICE_ID,
+        EMAILJS_TEMPLATE_ID,
+        {
+          from_name: formData.name,
+          from_email: formData.email,
+          reply_to: formData.email,
+          message: formData.message,
+        },
+        { publicKey: EMAILJS_PUBLIC_KEY }
+      );
 
       setStatus('success');
       setFormData({ name: '', email: '', message: '' });

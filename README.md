@@ -54,24 +54,11 @@ Update `GITHUB_USERNAME` in `src/constants/index.ts`. Repositories are fetched
 live from the public GitHub REST API — no token needed for public repos, but
 rate limits apply (60 requests/hour unauthenticated).
 
-### 3. Configure EmailJS (contact form)
-The contact form is wired to [EmailJS](https://www.emailjs.com) but ships
-with placeholder IDs so it won't send real emails until configured:
-
-1. Create a free EmailJS account.
-2. Add an **Email Service** (e.g. Gmail) and a **Template** with variables
-   `from_name`, `from_email`, `message`.
-3. Install the SDK: `npm install @emailjs/browser`
-4. In `src/components/sections/ContactForm.tsx`, replace:
-   ```ts
-   const EMAILJS_SERVICE_ID = 'YOUR_SERVICE_ID';
-   const EMAILJS_TEMPLATE_ID = 'YOUR_TEMPLATE_ID';
-   const EMAILJS_PUBLIC_KEY = 'YOUR_PUBLIC_KEY';
-   ```
-   with your actual IDs from the EmailJS dashboard.
-
-Until configured, the form simulates a successful send in the console so you
-can preview the UI/UX without live credentials.
+### 3. EmailJS (contact form)
+The contact form sends through [EmailJS](https://www.emailjs.com). The IDs are
+set in `src/components/sections/ContactForm.tsx` and can be overridden with the
+`VITE_EMAILJS_*` variables in `.env.example`. The EmailJS template should use
+`{{from_name}}`, `{{from_email}}`, `{{reply_to}}` and `{{message}}`.
 
 ### 4. Update social + contact links
 All personal info (email, LinkedIn, GitHub, LeetCode) lives in

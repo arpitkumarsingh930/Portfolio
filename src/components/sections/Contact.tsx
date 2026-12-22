@@ -7,7 +7,7 @@ import { ContactForm } from '@/components/sections/ContactForm';
 const CONTACT_LINKS = [
   { label: 'Email', value: PERSONAL_INFO.email, href: `mailto:${PERSONAL_INFO.email}`, icon: FiMail },
   { label: 'LinkedIn', value: 'linkedin.com/in/arpitkumarsingh', href: PERSONAL_INFO.linkedin, icon: FiLinkedin },
-  { label: 'GitHub', value: 'github.com/arpitkumarsingh', href: PERSONAL_INFO.github, icon: FiGithub },
+  { label: 'GitHub', value: 'github.com/arpitkumarsingh930', href: PERSONAL_INFO.github, icon: FiGithub },
   { label: 'Resume', value: 'Download PDF', href: PERSONAL_INFO.resumeUrl, icon: FiDownload },
 ];
 

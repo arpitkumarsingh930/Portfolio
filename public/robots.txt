@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://arpitkumarsingh.dev/sitemap.xml
+Sitemap: https://www.arpitkumarsingh.com/sitemap.xml

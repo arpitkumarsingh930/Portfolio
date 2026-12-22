@@ -138,7 +138,7 @@ export const PROJECTS: Project[] = [
     description:
       'A full-stack booking platform inspired by Airbnb, focused on reliability and data consistency across listings, search, booking workflows, and user dashboards, with 90% feature parity to the original.',
     techStack: ['MongoDB', 'JWT Auth', 'REST APIs', 'Node.js', 'Express'],
-    githubUrl: 'https://github.com/arpitkumarsingh/stayin',
+    githubUrl: 'https://github.com/arpitkumarsingh930/stayin',
     liveUrl: undefined,
     highlights: [
       'Concurrency-safe booking availability engine with transaction checks preventing race-condition conflicts',
@@ -153,7 +153,7 @@ export const PROJECTS: Project[] = [
     description:
       'A full-stack e-commerce platform with a redesigned database schema and query structure, built for performance at scale and real-time behavioral insight.',
     techStack: ['Node.js', 'Express', 'MongoDB'],
-    githubUrl: 'https://github.com/arpitkumarsingh/ecommerce-platform',
+    githubUrl: 'https://github.com/arpitkumarsingh930/ecommerce-platform',
     highlights: [
       '20% lower query latency via normalization and indexing strategies',
       'Real-time cart and wishlist activity logging for retention analysis',
@@ -166,7 +166,7 @@ export const PROJECTS: Project[] = [
     description:
       'A machine learning system that classifies legitimate and fraudulent credit card transactions using Logistic Regression, built end-to-end from raw data to real-time prediction.',
     techStack: ['Python', 'Scikit-learn', 'Pandas', 'NumPy'],
-    githubUrl: 'https://github.com/arpitkumarsingh/credit-card-fraud-detection',
+    githubUrl: 'https://github.com/arpitkumarsingh930/credit-card-fraud-detection',
     highlights: [
       'Trained on a balanced dataset of 37,721 transactions across 30 predictive features',
       '97.48% training accuracy, 98.32% testing accuracy',
@@ -180,7 +180,7 @@ export const PROJECTS: Project[] = [
     description:
       'An AI-powered chatbot embedded in a developer portfolio, capable of answering visitor questions about experience, projects, and skills in natural language.',
     techStack: ['React', 'TypeScript', 'OpenAI API'],
-    githubUrl: 'https://github.com/arpitkumarsingh/ai-portfolio-chatbot',
+    githubUrl: 'https://github.com/arpitkumarsingh930/ai-portfolio-chatbot',
     featured: false,
   },
 ];
